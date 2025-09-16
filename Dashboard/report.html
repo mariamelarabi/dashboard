@@ -1,0 +1,215 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reports System</title>
+  <link rel="stylesheet" href="report.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="header">
+      <h1><i class="fas fa-chart-line"></i> Reports Dashboard</h1>
+      <button id="generateReportBtn"><i class="fas fa-plus"></i> Generate New Report</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+      <div class="filter-group">
+        <input type="text" id="searchInput" placeholder="Search reports...">
+        <i class="fas fa-search"></i>
+      </div>
+      
+      <select id="typeFilter">
+        <option value="all">All Types</option>
+        <option value="financial">Financial</option>
+        <option value="technical">Technical</option>
+        <option value="administrative">Administrative</option>
+      </select>
+      
+      <select id="statusFilter">
+        <option value="all">All Statuses</option>
+        <option value="completed">Completed</option>
+        <option value="pending">Pending</option>
+        <option value="draft">Draft</option>
+      </select>
+      
+      <div class="date-filter">
+        <input type="date" id="startDate">
+        <span>to</span>
+        <input type="date" id="endDate">
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-icon">
+          <i class="fas fa-file-alt"></i>
+        </div>
+        <div class="stat-info">
+          <h3>48</h3>
+          <p>Total Reports</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon completed">
+          <i class="fas fa-check-circle"></i>
+        </div>
+        <div class="stat-info">
+          <h3>32</h3>
+          <p>Completed</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon pending">
+          <i class="fas fa-clock"></i>
+        </div>
+        <div class="stat-info">
+          <h3>12</h3>
+          <p>Pending</p>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon draft">
+          <i class="fas fa-edit"></i>
+        </div>
+        <div class="stat-info">
+          <h3>4</h3>
+          <p>Draft</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Table -->
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Report Name</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="reportsTable">
+          <tr>
+            <td>1</td>
+            <td>Q1 Financial Report</td>
+            <td><span class="type financial">Financial</span></td>
+            <td>2023-03-31</td>
+            <td><span class="status completed">Completed</span></td>
+            <td class="actions">
+              <i class="fas fa-eye view" title="View"></i>
+              <i class="fas fa-download download" title="Download"></i>
+              <i class="fas fa-print print" title="Print"></i>
+              <i class="fas fa-trash delete" title="Delete"></i>
+            </td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Maintenance Report</td>
+            <td><span class="type technical">Technical</span></td>
+            <td>2023-04-15</td>
+            <td><span class="status pending">Pending</span></td>
+            <td class="actions">
+              <i class="fas fa-eye view" title="View"></i>
+              <i class="fas fa-download download" title="Download"></i>
+              <i class="fas fa-print print" title="Print"></i>
+              <i class="fas fa-trash delete" title="Delete"></i>
+            </td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Monthly Performance Report</td>
+            <td><span class="type administrative">Administrative</span></td>
+            <td>2023-04-20</td>
+            <td><span class="status draft">Draft</span></td>
+            <td class="actions">
+              <i class="fas fa-eye view" title="View"></i>
+              <i class="fas fa-download download" title="Download"></i>
+              <i class="fas fa-print print" title="Print"></i>
+              <i class="fas fa-trash delete" title="Delete"></i>
+            </td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Market Analysis Report</td>
+            <td><span class="type financial">Financial</span></td>
+            <td>2023-05-05</td>
+            <td><span class="status completed">Completed</span></td>
+            <td class="actions">
+              <i class="fas fa-eye view" title="View"></i>
+              <i class="fas fa-download download" title="Download"></i>
+              <i class="fas fa-print print" title="Print"></i>
+              <i class="fas fa-trash delete" title="Delete"></i>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <button class="pagination-btn" id="prevPage"><i class="fas fa-chevron-left"></i></button>
+      <button class="pagination-btn active">1</button>
+      <button class="pagination-btn">2</button>
+      <button class="pagination-btn">3</button>
+      <button class="pagination-btn" id="nextPage"><i class="fas fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="reportModal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Generate New Report</h2>
+        <span class="close">&times;</span>
+      </div>
+      <div class="modal-body">
+        <form id="reportForm">
+          <div class="form-group">
+            <label for="reportName">Report Name</label>
+            <input type="text" id="reportName" required>
+          </div>
+          <div class="form-group">
+            <label for="reportType">Report Type</label>
+            <select id="reportType" required>
+              <option value="">Select Type</option>
+              <option value="financial">Financial</option>
+              <option value="technical">Technical</option>
+              <option value="administrative">Administrative</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="reportDate">Report Date</label>
+            <input type="date" id="reportDate" required>
+          </div>
+          <div class="form-group">
+            <label for="reportStatus">Report Status</label>
+            <select id="reportStatus" required>
+              <option value="">Select Status</option>
+              <option value="completed">Completed</option>
+              <option value="pending">Pending</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="cancel-btn">Cancel</button>
+            <button type="submit" class="submit-btn">Generate Report</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="report.js"></script>
+</body>
+</html>

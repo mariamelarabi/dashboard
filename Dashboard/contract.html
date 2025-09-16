@@ -1,0 +1,98 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contracts</title>
+  <link rel="stylesheet" href="contract.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <h1>Contracts</h1>
+    <button id="uploadBtn">Upload Contract File</button>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <input type="text" placeholder="Search" id="searchInput">
+    <select id="statusFilter">
+      <option value="all">All</option>
+      <option value="active">Active</option>
+      <option value="pending">Pending</option>
+      <option value="archived">Archived</option>
+    </select>
+  </div>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Date</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody id="contractsTable">
+      <tr>
+        <td>1</td>
+        <td>Contract A</td>
+        <td>2024-01-22</td>
+        <td><span class="status active">Active</span></td>
+        <td class="actions">
+          <i class="fa fa-eye"></i>
+          <i class="fa fa-download"></i>
+          <i class="fa fa-trash"></i>
+        </td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>Contract B</td>
+        <td>2024-02-15</td>
+        <td><span class="status pending">Pending</span></td>
+        <td class="actions">
+          <i class="fa fa-eye"></i>
+          <i class="fa fa-download"></i>
+          <i class="fa fa-trash"></i>
+        </td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>Contract C</td>
+        <td>2024-03-10</td>
+        <td><span class="status archived">Archived</span></td>
+        <td class="actions">
+          <i class="fa fa-eye"></i>
+          <i class="fa fa-download"></i>
+          <i class="fa fa-trash"></i>
+        </td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>Contract D</td>
+        <td>2024-04-05</td>
+        <td><span class="status active">Active</span></td>
+        <td class="actions">
+          <i class="fa fa-eye"></i>
+          <i class="fa fa-download"></i>
+          <i class="fa fa-trash"></i>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- Upload section -->
+  <div class="upload-section">
+    <button id="uploadFileBtn">Upload Contract File</button>
+    <div class="progress-bar">
+      <span></span>
+    </div>
+  </div>
+
+  <script src="contract.js"></script>
+</body>
+</html>
